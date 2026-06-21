@@ -14,7 +14,7 @@ import { lockClosedOutline, createOutline } from 'ionicons/icons';
 })
 export class EditarResponsavelPage implements OnInit {
   
-  // Objeto simulando as propriedades do banco/serviço
+  //  atualizando Objeto simulando as propriedades do banco/serviço
   responsavel = {
     nome: 'Fernanda Silva',
     cpf: '123.456.789-00',
