@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes da Vacinação</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="campanha">
+  <div class="vacina-info-card">
+    <span class="badge-publico">PÚBLICO: {{ campanha.publicoAlvo }}</span>
+    <h2>{{ campanha.titulo }}</h2>
+    
+    <div class="prazo-box">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <span>Atenção: Campanha válida até <strong>{{ campanha.validade }}</strong></span>
+    </div>
+
+    <h3>📋 Dados da Campanha</h3>
+    <p class="descricao-texto">{{ campanha.descricao }}</p>
+
+    <hr class="divisor" />
+
+    <h3>💡 Por que a vacinação é importante?</h3>
+    <p class="importancia-texto">
+      Manter a caderneta de vacinação em dia é a forma mais eficaz de proteger nossas crianças contra doenças graves, como paralisia infantil, sarampo e meningite. 
+      Ao vacinar seus dependentes, você não está protegendo apenas a sua família, mas também criando uma barreira coletiva que impede a circulação de vírus e bactérias na comunidade.
+    </p>
+
+    <div class="dica-saude">
+      <ion-icon name="heart" color="success"></ion-icon>
+      <span><strong>Dica da Saúde:</strong> Não esqueça de levar o documento de identificação e a caderneta de vacinação física no dia!</span>
+    </div>
+  </div>
+</ion-content>

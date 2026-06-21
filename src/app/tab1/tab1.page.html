@@ -1,17 +1,98 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-icon slot="start" name="heart-half-outline" class="header-main-icon"></ion-icon>
+    <ion-title>Saúde da Família</ion-title>
+    <ion-buttons slot="end">
+      <ion-label class="boas-vindas">Seja bem-vinda mamãe <strong>Fernanda!</strong></ion-label>
+      <ion-button fill="solid" class="btn-sair"><ion-icon slot="start" name="log-out-outline"></ion-icon> Sair</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <div class="section-title-container">
+    <ion-icon name="megaphone-outline" class="section-icon"></ion-icon>
+    <h3>Campanhas de Vacinação Ativas</h3>
+  </div>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6" *ngFor="let c of campanhas; let i = index">
+        <ion-card class="campanha-card">
+          <ion-card-header>
+            <div class="card-title-with-icon">
+              <ion-icon [name]="i === 0 ? 'shield-checkmark-outline' : 'snow-outline'" class="card-icon-decor"></ion-icon>
+              <ion-card-title>{{ c.titulo }}</ion-card-title>
+            </div>
+          </ion-card-header>
+          <ion-card-content>
+            <p>{{ c.descricao }}</p>
+            <div class="card-footer-action">
+              <span class="validade-tag"><ion-icon name="calendar-clear-outline"></ion-icon> Válido até: 30/09/2026</span>
+              <ion-button fill="solid" class="btn-detalhes" (click)="irParaDetalhesCampanha(i)">VER DETALHES</ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <ion-card class="info-card">
+          <ion-card-header>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <ion-card-title>Pais / Responsáveis</ion-card-title>
+              <ion-button fill="outline" class="btn-editar" (click)="irParaEditarResponsaveis()"><ion-icon slot="start" name="create-outline"></ion-icon> EDITAR DADOS</ion-button>
+            </div>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list lines="none">
+              <ion-item><ion-icon name="person-circle-outline" slot="start" class="grid-section-icon"></ion-icon><ion-label>Fernanda Silva</ion-label></ion-item>
+              <ion-item><ion-icon name="person-circle-outline" slot="start" class="grid-section-icon"></ion-icon><ion-label>Carlos Silva</ion-label></ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="info-card">
+          <ion-card-header><ion-card-title>Dependentes Cadastrados</ion-card-title></ion-card-header>
+          <ion-card-content>
+            <ion-list lines="none">
+              <ion-item *ngFor="let dep of dependentes">
+                <ion-icon name="person-outline" slot="start" class="grid-section-icon"></ion-icon>
+                <ion-label><h2>{{ dep.nome }}</h2><p>Idade: {{ dep.idade }}</p></ion-label>
+              </ion-item>
+            </ion-list>
+            <ion-button fill="clear" class="btn-adicionar" (click)="abrirModalDependente()"><ion-icon slot="start" name="add-outline"></ion-icon> ADICIONAR DEPENDENTE</ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6">
+        <ion-card class="info-card">
+          <ion-card-header><ion-card-title>Histórico de Vacinação</ion-card-title></ion-card-header>
+          <ion-card-content>
+            <ion-list lines="none">
+              <ion-item *ngFor="let h of historico">
+                <ion-label><h2>{{ h.vacina }}</h2><p>{{ h.dataAplicacao }}</p></ion-label>
+              </ion-item>
+            </ion-list>
+            <ion-button fill="clear" expand="block" class="btn-historico-completo" (click)="irParaHistoricoCompleto()">VER HISTÓRICO COMPLETO <ion-icon slot="end" name="chevron-forward-outline"></ion-icon></ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-modal [isOpen]="isModalDependenteOpen" (didDismiss)="fecharModalDependente()">
+    <ng-template>
+      <ion-header><ion-toolbar color="primary"><ion-title>Novo Dependente</ion-title></ion-toolbar></ion-header>
+      <ion-content class="ion-padding">
+        <ion-item><ion-label position="stacked">Nome</ion-label><ion-input [(ngModel)]="novoDependente.nome"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">Idade</ion-label><ion-input [(ngModel)]="novoDependente.idade"></ion-input></ion-item>
+        <ion-button expand="block" (click)="salvarDependente()">SALVAR</ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

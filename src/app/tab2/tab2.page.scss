@@ -1,0 +1,90 @@
+$verde-obrigatorio: #ABC270;
+$amarelo-paleta: #FEC868;
+$laranja-paleta: #FDA769;
+$texto-marrom: #473C33;
+
+:host {
+  --ion-text-color: #{$texto-marrom};
+}
+
+// Cabeçalho idêntico à aba Início
+ion-toolbar {
+  --background: #{$verde-obrigatorio} !important;
+  --color: #ffffff;
+  padding: 5px 10px;
+
+  .header-main-icon {
+    font-size: 28px;
+    margin-right: 8px;
+    color: #ffffff;
+  }
+
+  ion-title {
+    font-weight: 700;
+    color: #ffffff;
+  }
+}
+
+.btn-sair {
+  --background: #ffffff !important;
+  --color: #{$texto-marrom} !important;
+  --border-radius: 8px;
+  font-weight: bold;
+}
+
+.section-title-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+  
+  .section-icon {
+    font-size: 24px;
+    color: #{$texto-marrom};
+  }
+  h3 { margin: 0; font-weight: 700; }
+}
+
+.select-card {
+  margin-bottom: 20px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: none;
+}
+
+// Configuração dos Cards com os Status da Paleta
+.vacina-card {
+  margin: 10px 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  border-left: 6px solid #ccc;
+
+  &.aplicada { border-left-color: #{$verde-obrigatorio}; }
+  &.atrasada { border-left-color: #{$laranja-paleta}; }
+  &.agendada { border-left-color: #{$amarelo-paleta}; }
+
+  ion-card-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #{$texto-marrom};
+  }
+}
+
+.vacina-header-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.btn-detalhes {
+  font-weight: 700;
+  font-size: 0.85rem;
+  --padding-start: 0;
+}

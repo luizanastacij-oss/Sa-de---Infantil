@@ -1,0 +1,56 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Editar Responsáveis</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-container">
+    <h3>Dados do Responsável</h3>
+    <p class="form-instruction">Campos como Nome e CPF não podem ser alterados por motivos de segurança.</p>
+
+    <ion-item lines="none" class="input-bloqueado">
+      <ion-input label="Nome Completo" labelPlacement="stacked" type="text" 
+                 [(ngModel)]="responsavel.nome" [readonly]="true">
+      </ion-input>
+      <ion-icon slot="end" name="lock-closed-outline" color="medium"></ion-icon>
+    </ion-item>
+
+    <ion-item lines="none" class="input-bloqueado">
+      <ion-input label="CPF" labelPlacement="stacked" type="text" 
+                 [(ngModel)]="responsavel.cpf" [readonly]="true">
+      </ion-input>
+      <ion-icon slot="end" name="lock-closed-outline" color="medium"></ion-icon>
+    </ion-item>
+
+    <ion-item lines="none" class="input-editavel">
+      <ion-input label="Telefone Principal" labelPlacement="stacked" type="tel" 
+                 placeholder="(11) 99999-9999" [(ngModel)]="responsavel.telefone1">
+      </ion-input>
+      <ion-icon slot="end" name="create-outline" color="success"></ion-icon>
+    </ion-item>
+
+    <ion-item lines="none" class="input-editavel">
+      <ion-input label="Telefone Secundário" labelPlacement="stacked" type="tel" 
+                 placeholder="(11) 99999-9999" [(ngModel)]="responsavel.telefone2">
+      </ion-input>
+      <ion-icon slot="end" name="create-outline" color="success"></ion-icon>
+    </ion-item>
+
+    <ion-item lines="none" class="input-editavel">
+      <ion-input label="Endereço Residencial" labelPlacement="stacked" type="text" 
+                 placeholder="Rua, Número, Bairro" [(ngModel)]="responsavel.endereco">
+      </ion-input>
+      <ion-icon slot="end" name="create-outline" color="success"></ion-icon>
+    </ion-item>
+
+    <div class="action-container">
+      <ion-button expand="block" color="success" class="btn-salvar" (click)="salvarDados()">
+        SALVAR ALTERAÇÕES
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,18 @@
+$verde-obrigatorio: #ABC270;
+$texto-marrom: #473C33;
+
+ion-toolbar {
+  --background: #{$verde-obrigatorio} !important;
+  --color: #ffffff;
+  .header-buttons-container { display: flex; align-items: center; gap: 15px; }
+  .btn-sair { --background: #ffffff !important; --color: #{$texto-marrom} !important; }
+}
+
+.grid-section-icon { color: #{$verde-obrigatorio} !important; }
+ion-card-title { color: #{$verde-obrigatorio} !important; font-weight: bold; }
+.btn-detalhes { --background: #{$verde-obrigatorio} !important; }
+.btn-historico-completo, .btn-adicionar { --color: #{$verde-obrigatorio} !important; font-weight: 700; }
+.btn-editar { --color: #{$verde-obrigatorio} !important; --border-color: #{$verde-obrigatorio} !important; }
+
+.card-header-flex { display: flex; justify-content: space-between; align-items: center; }
+.card-footer-action { display: flex; justify-content: space-between; align-items: center; }

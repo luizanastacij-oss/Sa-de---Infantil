@@ -1,0 +1,55 @@
+/* --- Estilos do Header e Botão (Corrigidos para a Paleta) --- */
+ion-header {
+  ion-toolbar {
+    --background: #ABC270 !important; /* Verde da paleta */
+    --color: #ffffff !important;      /* Texto branco */
+  }
+}
+
+.action-container {
+  margin-top: 30px;
+  
+  .btn-salvar {
+    --background: #ABC270 !important; /* Verde da paleta */
+    --color: #ffffff !important;      /* Texto branco */
+    --border-radius: 8px;
+    font-weight: bold;
+    height: 48px;
+  }
+}
+
+/* --- Estilos do Formulário (Preservados e Ajustados) --- */
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding-top: 10px;
+
+  h3 {
+    font-weight: 600;
+    color: #473C33; /* Marrom solicitado */
+    margin-bottom: 4px;
+  }
+
+  .form-instruction {
+    font-size: 0.85rem;
+    color: #737373;
+    margin-bottom: 20px;
+  }
+}
+
+/* --- Estilos dos Inputs (Mantendo a estrutura original) --- */
+ion-item {
+  --background: #f9f9f9;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  border: 1px solid #e0e0e0;
+
+  &.input-bloqueado {
+    --background: #f2f2f2;
+    opacity: 0.85;
+  }
+
+  &.input-editavel {
+    border-left: 4px solid #ABC270; /* Destaque na cor da paleta */
+  }
+}
